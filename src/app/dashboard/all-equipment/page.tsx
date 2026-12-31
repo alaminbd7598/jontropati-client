@@ -26,7 +26,7 @@ export default async function AdminEquipmentPage({ searchParams }: { searchParam
       {list.items.length === 0 ? (
         <Empty title="Nothing here" text={status === "pending" ? "Every listing has been checked." : "No listings have this status."} />
       ) : (
-        <div className="panel overflow-hidden">
+        <div className="panel overflow-x-auto">
           <table className="records">
             <thead>
               <tr><th>Equipment</th><th>Owner</th><th>Price</th><th>Quantity</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr>
@@ -40,7 +40,7 @@ export default async function AdminEquipmentPage({ searchParams }: { searchParam
                   <td data-label="Quantity">{e.quantity}</td>
                   <td data-label="Status"><StatusChip status={e.status} /></td>
                   <td data-label="">
-                    <div className="flex w-full flex-wrap justify-end gap-2">
+                    <div className="flex w-full flex-wrap justify-end gap-2 max-sm:gap-1.5 max-sm:*:px-2.5">
                       <ConfirmButton
                         action={deleteEquipment.bind(null, e._id)}
                         title={`Delete ${e.name}?`}
