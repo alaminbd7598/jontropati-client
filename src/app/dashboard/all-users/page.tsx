@@ -35,7 +35,7 @@ export default async function AllUsersPage({ searchParams }: { searchParams: Pro
       {list.items.length === 0 ? (
         <Empty title="No accounts found" text="Try another name, email or role." />
       ) : (
-        <div className="panel overflow-hidden">
+        <div className="panel overflow-x-auto">
           <table className="records">
             <thead>
               <tr><th>Name</th><th>Email</th><th>Role</th><th>Registered</th><th><span className="sr-only">Actions</span></th></tr>

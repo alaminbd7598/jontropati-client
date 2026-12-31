@@ -178,7 +178,17 @@
   .records tbody tr:last-child td {
     border-bottom: 0;
   }
-  @media (max-width: 1023px) {
+  /* Laptops: tighter cells, so every column fits beside the side menu */
+  @media (min-width: 1280px) and (max-width: 1535px) {
+    .records {
+      @apply text-sm;
+    }
+    .records thead th,
+    .records tbody td {
+      @apply px-2;
+    }
+  }
+  @media (max-width: 1279px) {
     .records thead {
       @apply sr-only;
     }

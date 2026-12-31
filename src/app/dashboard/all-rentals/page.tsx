@@ -24,7 +24,7 @@ export default async function AllRentalsPage({ searchParams }: { searchParams: P
       {list.items.length === 0 ? (
         <Empty title="No bookings here" text="Bookings with this status will appear in this list." />
       ) : (
-        <div className="panel overflow-hidden">
+        <div className="panel overflow-x-auto">
           <table className="records">
             <thead>
               <tr><th>Equipment</th><th>Customer</th><th>Owner</th><th>Duration</th><th>Amount</th><th>Payment</th><th>Status</th><th>Change</th></tr>
@@ -41,7 +41,7 @@ export default async function AllRentalsPage({ searchParams }: { searchParams: P
                   <td data-label="Amount" className="font-semibold">{money(b.amount)}</td>
                   <td data-label="Payment status"><StatusChip status={b.paymentStatus} /></td>
                   <td data-label="Booking status"><StatusChip status={b.status} /></td>
-                  <td data-label="Change" className={["completed", "cancelled"].includes(b.status) ? "max-lg:hidden!" : ""}>
+                  <td data-label="Change" className={["completed", "cancelled"].includes(b.status) ? "max-xl:hidden!" : ""}>
                     <BookingStatusSelect bookingId={b._id} status={b.status} paid={b.paymentStatus === "paid"} />
                   </td>
                 </tr>

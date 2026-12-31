@@ -31,7 +31,7 @@ export default async function MyRentalsPage({ searchParams }: { searchParams: Pr
           <ButtonLink href="/equipment" className="h-12">Find equipment</ButtonLink>
         </Empty>
       ) : (
-        <div className="panel overflow-hidden">
+        <div className="panel overflow-x-auto">
           <table className="records">
             <thead>
               <tr>

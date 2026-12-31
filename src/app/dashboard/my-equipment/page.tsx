@@ -25,7 +25,7 @@ export default async function MyEquipmentPage() {
           <ButtonLink href="/dashboard/add-equipment" className="h-12">Add equipment</ButtonLink>
         </Empty>
       ) : (
-        <div className="panel overflow-hidden">
+        <div className="panel overflow-x-auto">
           <table className="records">
             <thead>
               <tr><th>Equipment</th><th>Category</th><th>Price</th><th>Quantity</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr>

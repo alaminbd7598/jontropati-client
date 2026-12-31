@@ -43,7 +43,7 @@ export function ChangeSelect({ label, value, options, action, done }: Props) {
           if (option?.warning) setAsking(option);
           else save(e.target.value);
         }}
-        className="field h-11 w-auto! min-w-32"
+        className="field h-11 w-auto! min-w-32 xl:max-2xl:min-w-28 xl:max-2xl:text-sm"
       >
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>

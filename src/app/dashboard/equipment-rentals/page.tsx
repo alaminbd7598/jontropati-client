@@ -23,7 +23,7 @@ export default async function EquipmentRentalsPage({ searchParams }: { searchPar
       {list.items.length === 0 ? (
         <Empty title="No bookings here" text="When a customer books your equipment, it appears in this list." />
       ) : (
-        <div className="panel overflow-hidden">
+        <div className="panel overflow-x-auto">
           <table className="records">
             <thead>
               <tr><th>Equipment</th><th>Customer</th><th>Rental duration</th><th>Quantity</th><th>Amount</th><th>Payment</th><th>Status</th></tr>
