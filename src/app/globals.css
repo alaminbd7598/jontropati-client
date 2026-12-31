@@ -1,0 +1,242 @@
+@import "@heroui/styles";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/hind-siliguri/bengali-500.css";
+
+@source "../**/*.{ts,tsx}";
+
+@theme inline {
+  --font-sans: "Barlow", "Hind Siliguri", system-ui, sans-serif;
+  --font-head: "Barlow Condensed", "Hind Siliguri", system-ui, sans-serif;
+  --color-ink: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-tag: var(--accent);
+}
+
+@layer base {
+  :root,
+  .light,
+  [data-theme="light"] {
+    --radius: 0.25rem;
+    --field-radius: 0.25rem;
+    --field-border-width: 1px;
+    --field-border: #b6c1cb;
+    --background: #edf0f2;
+    --foreground: #0f2138;
+    --surface: #ffffff;
+    --surface-secondary: #f5f7f8;
+    --surface-tertiary: #e3e8ec;
+    --overlay: #ffffff;
+    --muted: #516174;
+    --border: #cfd7de;
+    --separator: #dbe1e6;
+    --default: #e3e8ec;
+    --default-foreground: #0f2138;
+    --accent: #ffbf1f;
+    --accent-foreground: #0f2138;
+    --focus: #1c5fc4;
+    --link: #17509f;
+    --navy: #112a4a;
+    --navy-soft: #1c3b63;
+    --good: #14663c;
+    --bad: #b3261e;
+    --warn: #7d4e00;
+    --chart-1: #1c5fc4;
+    --chart-2: #b87400;
+  }
+  .dark,
+  [data-theme="dark"] {
+    --background: #0a1420;
+    --foreground: #e8eef4;
+    --surface: #122132;
+    --surface-foreground: #e8eef4;
+    --surface-secondary: #0f1c2b;
+    --surface-tertiary: #1b2d42;
+    --overlay: #16283c;
+    --overlay-foreground: #e8eef4;
+    --muted: #9fb0c1;
+    --border: #28405a;
+    --separator: #22364c;
+    --default: #1f334a;
+    --default-foreground: #e8eef4;
+    --field-background: #0d1a28;
+    --field-foreground: #e8eef4;
+    --field-border: #3a546f;
+    --accent: #ffbf1f;
+    --accent-foreground: #0f2138;
+    --focus: #7fb2ff;
+    --link: #8fbcff;
+    --navy: #0e2036;
+    --navy-soft: #1c3b63;
+    --good: #6fd39b;
+    --bad: #ff9a92;
+    --warn: #ffcf6b;
+    --chart-1: #4a8be8;
+    --chart-2: #c98500;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background font-sans text-base text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-head font-bold tracking-tight text-balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* One button shape for the whole site */
+  .button {
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .button--lg {
+    padding-inline: 1.5rem;
+  }
+
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+  }
+  .section {
+    @apply py-14 md:py-20;
+  }
+  /* One heading size for every section */
+  .section-title {
+    @apply text-[2rem] leading-[1.1] md:text-[2.6rem];
+  }
+  .section-text {
+    @apply mt-3 max-w-[60ch] text-lg text-muted;
+  }
+
+  .panel {
+    @apply rounded-md border border-border bg-surface;
+  }
+
+  .field {
+    @apply w-full rounded border bg-[var(--field-background)] px-3 text-base text-[var(--field-foreground)] outline-none;
+    border-color: var(--field-border);
+    min-height: 2.75rem;
+  }
+  textarea.field {
+    @apply py-2;
+    min-height: 6.5rem;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23718096' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+  }
+  .field:focus-visible {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 1px var(--focus);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--bad);
+  }
+  .field:disabled {
+    opacity: 0.65;
+  }
+
+  /* The hire tag: a yellow label with a cut corner and a string hole */
+  .hire-tag {
+    @apply inline-flex items-baseline gap-1 bg-tag py-1.5 pr-4 pl-8 font-head text-[1.45rem] leading-none font-bold text-accent-foreground;
+    clip-path: polygon(0.85rem 0, 100% 0, 100% 100%, 0.85rem 100%, 0 calc(100% - 0.75rem), 0 0.75rem);
+    -webkit-mask: radial-gradient(circle at 1.05rem 50%, #0000 0.24rem, #000 0.27rem);
+    mask: radial-gradient(circle at 1.05rem 50%, #0000 0.24rem, #000 0.27rem);
+  }
+  .hire-tag small {
+    @apply font-sans text-sm font-semibold;
+  }
+
+  /* Tables turn into stacked records on small screens, so nothing scrolls sideways */
+  .records {
+    @apply w-full text-left text-[0.95rem];
+  }
+  .records thead th {
+    @apply border-b border-border bg-surface-secondary px-4 py-3 font-semibold whitespace-nowrap text-muted;
+  }
+  .records tbody td {
+    @apply border-b border-separator px-4 py-3 align-middle;
+  }
+  .records tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  @media (max-width: 1023px) {
+    .records thead {
+      @apply sr-only;
+    }
+    .records,
+    .records tbody,
+    .records tr,
+    .records td {
+      display: block;
+    }
+    .records tbody tr {
+      @apply border-b border-border px-4 py-3;
+    }
+    .records tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .records tbody td {
+      @apply flex items-center justify-between gap-4 border-0 px-0 py-1.5 text-right;
+    }
+    .records tbody td::before {
+      content: attr(data-label);
+      @apply shrink-0 text-left font-medium text-muted;
+    }
+    .records tbody td[data-label=""]::before {
+      content: none;
+    }
+    .records tbody td.lead-cell {
+      @apply justify-start pb-2 text-left;
+    }
+  }
+}
+
+@layer components {
+  /* Dialogs become bottom sheets on phones */
+  @media (max-width: 639px) {
+    .sheet-container {
+      align-items: flex-end !important;
+      justify-content: flex-end !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+    }
+    .sheet {
+      width: 100% !important;
+      max-width: none !important;
+      max-height: 90dvh !important;
+      border-radius: 14px 14px 0 0 !important;
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important;
+    }
+  }
+
+  /* Swipe rows on phones, a grid on larger screens */
+  .swipe {
+    @apply -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .swipe > * {
+    @apply shrink-0 snap-start;
+  }
+}
