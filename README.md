@@ -4,8 +4,8 @@ Jontropati is an equipment rental platform for Bangladesh. People rent construct
 
 This is the website. The API lives in [jontropati-server](https://github.com/alaminbd7598/jontropati-server).
 
-- **Live site:** _added after deployment_
-- **Live API:** _added after deployment_
+- **Live site:** https://jontropati-client.vercel.app
+- **Live API:** https://jontropati-server-zeta.vercel.app
 
 ## Key features
 
