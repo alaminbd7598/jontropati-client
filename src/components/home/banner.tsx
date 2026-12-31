@@ -11,7 +11,7 @@ const spring = { type: "spring", stiffness: 90, damping: 18 } as const;
 export function Banner({ locations }: { locations: string[] }) {
   return (
     <section className="relative overflow-hidden bg-navy text-white">
-      <div className="absolute inset-0 lg:left-[38%]">
+      <div className="absolute inset-0 overflow-hidden lg:left-[38%]">
         <motion.div className="size-full" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: "easeOut" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
