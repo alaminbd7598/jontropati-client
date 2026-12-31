@@ -7,13 +7,11 @@ import { jwt } from "better-auth/plugins";
 import { MongoClient, ObjectId } from "mongodb";
 import { passwordProblem } from "./validation";
 
-const globals = globalThis as typeof globalThis & { mongoClient?: MongoClient };
 // The build has no database, so a placeholder keeps it from failing. Nothing connects until a request.
-globals.mongoClient ??= new MongoClient(process.env.MONGODB_URI?.trim() || "mongodb://127.0.0.1:27017", {
+const client = new MongoClient(process.env.MONGODB_URI?.trim() || "mongodb://127.0.0.1:27017", {
   maxPoolSize: 10,
   serverSelectionTimeoutMS: 8000,
 });
-const client = globals.mongoClient;
 const database = client.db(process.env.DB_NAME?.trim() || "jontropati");
 
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -24,7 +22,7 @@ const googleId = process.env.GOOGLE_CLIENT_ID?.trim();
 const googleSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
 export const googleReady = Boolean(googleId && googleSecret);
 
-export const auth = betterAuth({
+const createAuth = () => betterAuth({
   appName: "Jontropati",
   baseURL: siteUrl,
   secret: process.env.BETTER_AUTH_SECRET?.trim(),
@@ -80,3 +78,15 @@ export const auth = betterAuth({
     nextCookies(),
   ],
 });
+
+let auth: ReturnType<typeof createAuth> | undefined;
+
+/**
+ * Better Auth starts building indexes as soon as it is created. On Vercel that work can be frozen halfway
+ * and leave the connection broken, so it is created only once a request has a working connection.
+ * connect() does nothing when the client is already connected.
+ */
+export async function getAuth() {
+  await client.connect().catch(() => client.connect());
+  return (auth ??= createAuth());
+}
