@@ -115,7 +115,7 @@ export default async function DetailsPage({ params }: { params: Promise<{ id: st
       </div>
 
       {isCustomer && (
-        <div className="fixed inset-x-0 bottom-[calc(4.2rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-border bg-surface px-4 py-2.5 lg:hidden">
+        <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-border bg-surface px-4 py-2.5 lg:hidden">
           <FavoriteButton equipmentId={item._id} saved={item.isFavorite} compact />
           <p className="shrink-0 leading-tight">
             <span className="block font-head text-2xl leading-none font-bold">{money(item.price)}</span>
